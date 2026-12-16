@@ -304,11 +304,21 @@ function newExam(){
 }
 if(typeof document!=='undefined'){
  panel.oncancel=ev=>{if(s.exam&&!s.exam.sent)ev.preventDefault()}
- setInterval(clockTick,500)
- if(s.exam&&!s.exam.done)showExam()
+function isClosed(){
+ return location.protocol!=='file:' && Date.now()>=Date.parse('2027-01-01T00:00:00+08:00')
 }
-
-
-render()
-</script></html>
+function closeOnline(){
+ if(!isClosed())return false
+ document.title='畜产品加工学 · 已停止服务'
+ document.body.innerHTML='<main style="padding-top:12vh"><article><h2>网站已停止服务</h2>畜产品加工学题库已于 2027 年 1 月 1 日关闭。</article></main>'
+ return true
+}
+if(!closeOnline()){
+ const timer=setInterval(()=>{if(closeOnline())clearInterval(timer);else clockTick()},500)
+ document.addEventListener('visibilitychange',()=>{if(closeOnline())clearInterval(timer)})
+ window.addEventListener('pageshow',()=>{if(closeOnline())clearInterval(timer)})
+ if(s.exam&&!s.exam.done)showExam()
+ render()
+}
+}</script></html>
 
