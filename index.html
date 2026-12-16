@@ -1,11 +1,66 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>畜产品加工学 · 课堂题库</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>畜产品加工学 · 课堂题库</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#203e37;font:15px/1.7 "Microsoft YaHei",sans-serif}main,header{width:min(1060px,94%);margin:auto}header,.row,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{height:76px}strong{font-size:18px}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #dce4dd;border-radius:10px;padding:9px 15px;background:white}button,select{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:#43866e;background:#ebf6ee;color:#184f41}button:disabled{opacity:.45;cursor:default}.push{margin-left:auto}.plain{border:none;background:transparent;padding:7px}.hero{background:#164f42;border-radius:20px;color:white;position:relative;overflow:hidden;padding:29px 36px}.hero svg{position:absolute;right:0;bottom:0;height:100%}.hero div{position:relative}h1{font-size:32px;margin:4px 0}small{font-size:13px;color:#70827c}.hero small{color:#c3dfcf;letter-spacing:2px}nav{margin:22px 0}nav button{border:none;background:none}.on,.primary{background:#186550;color:white}section{display:grid;grid-template-columns:1fr 296px;gap:20px;align-items:start}article,aside,dialog{background:white;border:1px solid #e2e7df;border-radius:18px;padding:28px;box-shadow:0 6px 20px #18392605}article{min-width:0;padding:30px 34px}aside{padding:22px}.tag,.yes{background:#e4f4eb;color:#156449}.tag{padding:4px 12px;border-radius:7px;font-size:14px;font-weight:bold}h2{font-size:22px;margin:24px 0;overflow-wrap:anywhere}textarea{width:100%;resize:vertical;min-height:144px;background:#fbfcf9;padding:17px;display:block;margin-bottom:15px}.choice{display:flex;align-items:center;text-align:left;width:100%;margin:11px 0;padding:13px;gap:16px}.choice b{border-radius:8px;background:#f1f4ef;padding:3px 10px}.choice:disabled{opacity:1}.no{color:#a13d2d;background:#fce8e1}.answer{background:#f3f8f4;padding:18px;border-radius:12px;margin:15px 0;white-space:pre-wrap;overflow-wrap:anywhere}.answer small{display:block;margin-top:12px}footer{border-top:1px solid #e9eee8;padding-top:20px;margin-top:25px;justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:245px;overflow:auto;padding:3px}.grid button{padding:6px 0;font-size:13px;border:none;background-color:#f4f6f3}.grid .yes{background:#d4f0df}.grid .no{background:#ffe3da}.here{outline:2px solid #19795d}progress{width:100%;accent-color:#217a60;height:12px}aside p{margin:10px 0 18px}dialog{width:min(580px,96%);color:inherit}dialog::backdrop{background:#12382f66}#results button{display:block;text-align:left;width:100%;margin:8px 0}#results{max-height:50vh;overflow:auto}input{width:100%}summary{cursor:pointer}pre{white-space:pre-wrap;font:inherit}.note{text-align:center;padding:20px}#star{color:#9e6716}
-@media(max-width:760px){section{grid-template-columns:1fr}.hero{padding:20px}.hero svg{opacity:.45;right:-110px}h1{font-size:25px}header{height:60px}nav{gap:4px;margin:12px 0}nav button,select,button{padding:8px 10px;font-size:14px}nav .push{margin:0}article{padding:18px}h2{font-size:19px}.grid{grid-template-columns:repeat(7,1fr)}.row{gap:6px}header strong{font-size:16px}}
+
+.mobile{display:none}
+.grid{position:relative}
+#results button,.choice,pre{overflow-wrap:anywhere}
+@media(max-width:960px){
+ html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ header,main{width:min(94%,660px,calc(100% - 2 * env(safe-area-inset-left) - 2 * env(safe-area-inset-right)))}
+ header{height:56px;gap:5px;flex-wrap:nowrap}
+ header strong{font-size:16px;white-space:nowrap}
+ header svg{width:29px}
+ header button.plain{padding:0 5px;font-size:14px;white-space:nowrap}
+ .hero{padding:13px 17px;border-radius:14px;font-size:13px}
+ .hero small{font-size:11px}
+ .hero svg{right:-42px;opacity:.62}
+ .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#164f42 25%,transparent 95%)}
+ .hero div{z-index:1}
+ h1{font-size:23px;margin:0;line-height:1.5}
+ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 3px;margin:10px 0}
+ button,select{min-height:44px;font-size:14px;padding:8px 10px;touch-action:manipulation}
+ nav button{padding:6px 0;white-space:nowrap}
+ nav select.push{margin:0;grid-column:span 2;width:100%;font-size:16px}
+ nav .mobile{background:#e4f4eb;display:block;grid-column:span 2;color:#186550;font-weight:bold}
+ section{display:block}
+ #side{display:none}
+ article,dialog{padding:16px;border-radius:15px}
+ article>.row{gap:6px}
+ .tag{padding:4px 8px}
+ #star{padding:4px;font-size:14px}
+ h2{font-size:18px;margin:13px 0 18px;line-height:1.65}
+ textarea,input,.choice,.answer{font-size:16px}
+ textarea{min-height:108px;padding:12px}
+ .choice{gap:12px;padding:10px 12px}
+ .answer{padding:14px;line-height:1.85;margin-bottom:6px}
+ .answer + .row{margin-top:12px}
+ .answer + .row button{flex:1}
+ footer{position:fixed;bottom:0;left:0;right:0;z-index:3;background:white;box-shadow:0 -4px 18px #153f3610;padding:10px max(env(safe-area-inset-left),3%,(100% - 660px)/2) calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr .72fr 1fr;gap:6px;margin:0}
+ footer button{padding:6px 0}
+ dialog{max-height:88vh;max-height:88dvh;width:min(94%,600px)}
+ #sheet{margin:auto auto 0;width:min(100%,640px);max-width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;max-height:46vh;max-height:46dvh}
+ .note{padding:12px}
+ #results{max-height:45dvh}
+}
+@media(max-width:360px){
+ header strong{font-size:14px}header button.plain,nav button,#star{font-size:13px}
+ article{padding:12px}.row small{font-size:12px}.tag{font-size:13px}
+}
+@media(max-height:500px) and (max-width:960px){
+ .hero{display:none}
+ header{height:48px}
+ nav{margin:4px 0}
+ #sheet{max-height:98dvh}
+ .grid{max-height:55dvh}
+}
 </style>
 <header><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#186550"/><path d="M7 10Q13 9 18 13Q23 9 29 10V25Q23 24 18 27Q13 24 7 25ZM18 13V27" fill="none" stroke="white" stroke-width="2"/></svg><strong>课堂题库</strong><button class="push plain" onclick="searchBox.showModal();find()">⌕　搜索题目</button><button class="plain" onclick="books.showModal()">课件索引</button></header>
 <main><div class="hero"><svg viewBox="0 0 460 160" aria-hidden="true"><circle cx="340" cy="59" r="35" fill="#ffdb92"/><path fill="#52866a" d="M0 160Q120 37 260 94T460 55V160"/><path fill="#96b987" d="M80 160Q290 73 460 113V160"/><g fill="#fff2cf" stroke="#204f40" stroke-width="3"><path d="M178 98V48H200V98M177 48Q189 20 201 48Z"/><path d="M205 107V75L235 49H291L320 75V107Z"/><path fill="#d77e52" d="M235 49H291L323 76H266Z"/><path d="M221 107V83H249V107M221 83L249 107M249 83L221 107M281 84H303V96H281Z"/></g><path fill="#65986d" d="M20 160Q163 57 400 160"/><path fill="#c5d395" d="M160 160Q334 81 460 116V160"/><path d="M222 160Q322 109 460 118M296 160Q380 119 460 124M384 160Q420 138 460 135" fill="none" stroke="#719665" stroke-width="5"/><path d="M98 54q7 -6 14 2q6 -10 13 -8M135 33q5 -3 10 2q4 -6 10 -5" fill="none" stroke="#fff4cb" stroke-width="2"/></svg><div><small>课堂 PPT 对照版</small><h1>畜产品加工学</h1>6 种题型　·　254 道题　·　逐题解析</div></div>
 <nav id="modes"></nav><section><article id="card"></article><aside id="side"></aside></section><div class="note"><small id="notice">进度仅保存在当前浏览器内</small></div></main>
+<dialog id="sheet" aria-label="答题卡"><button style="float:right;margin-left:12px" onclick="sheet.close()">关闭</button><div id="sheetBody"></div></dialog>
 <dialog id="books"><button style="float:right" onclick="books.close()">关闭</button><strong>课件编号索引</strong><pre>[01] 绪论 畜产品加工学 （2学时）
 [02] 第一章 畜禽品种及其产肉性能（0.5学时）
 [03] 第二章 肉的组织结构和化学组成（1.5学时）
@@ -36,22 +91,34 @@ function start(mode,type=0,id){
 }
 function go(p){s.pos=p;openA=graded=false;pick=-1;draft='';render();scrollTo(0,0)}
 function grade(right){s.scores[current().i]=right;graded=true;render()}
-function choose(j){pick=j;openA=true;let k=current().k;if(k>=0)grade(j===k);else render()}
+function reveal(){
+ openA=true;render()
+ if(matchMedia('(max-width:960px)').matches)card.querySelector('.answer').scrollIntoView({block:'start'})
+}
+function choose(j){pick=j;openA=true;let k=current().k;if(k>=0)grade(j===k);else render()
+ if(matchMedia('(max-width:960px)').matches)card.querySelector('.answer').scrollIntoView({block:'start'})
+}
 function mark(){let i=current().i;s.stars[i]=!s.stars[i];render()}
+function showSheet(){
+ sheetBody.innerHTML=side.innerHTML
+ sheet.showModal()
+ sheetBody.querySelector('.here')?.scrollIntoView({block:'center'})
+}
 function render(){
  save();let q=current(),n=s.ids.length,p=s.pos;
- modes.innerHTML=labels.map((l,i)=>'<button class="'+(i===s.mode?'on':'')+'" onclick="start('+i+')">'+l+'</button>').join('')+'<select aria-label="题型" class="push" onchange="start(s.mode,+this.value)">'+types.map((t,i)=>'<option value="'+i+'" '+(i===s.type?'selected':'')+'>'+t+'</option>').join('')+'</select>'
+ modes.innerHTML=labels.map((l,i)=>'<button class="'+(i===s.mode?'on':'')+'" onclick="start('+i+')">'+l+'</button>').join('')+'<select aria-label="题型" class="push" onchange="start(s.mode,+this.value)">'+types.map((t,i)=>'<option value="'+i+'" '+(i===s.type?'selected':'')+'>'+t+'</option>').join('')+'</select>'+`<button class="mobile" onclick="showSheet()">答题卡　${n?p+1:0} / ${n}</button>`
  let a=Object.values(s.scores),ok=a.filter(Boolean).length;
- side.innerHTML=`<div class="row"><strong>总进度</strong><small class="push">${a.length} / 254</small></div><progress max="254" value="${a.length}"></progress><p>已掌握 ${ok}　待复习 ${a.length-ok}</p><div class="row"><strong>答题卡</strong><small class="push">${n?p+1:0} / ${n}</small></div><p><small>绿色已掌握 · 红色待复习</small></p><div class="grid">${s.ids.map((id,j)=>`<button class="${j===p?'here ':''}${id in s.scores?s.scores[id]?'yes':'no':''}" onclick="go(${j})">${id}</button>`).join('')}</div>`
+ side.innerHTML=`<div class="row"><strong>总进度</strong><small class="push">${a.length} / 254</small></div><progress max="254" value="${a.length}"></progress><p>已掌握 ${ok}　待复习 ${a.length-ok}</p><div class="row"><strong>答题卡</strong><small class="push">${n?p+1:0} / ${n}</small></div><p><small>绿色已掌握 · 红色待复习</small></p><div class="grid">${s.ids.map((id,j)=>`<button class="${j===p?'here ':''}${id in s.scores?s.scores[id]?'yes':'no':''}" onclick="sheet.close();go(${j})">${id}</button>`).join('')}</div>`
  let h=side.querySelector('.here');if(h)h.parentNode.scrollTop=h.offsetTop-h.parentNode.offsetTop-90
  if(!q){card.innerHTML='<h2>当前范围暂无题目</h2><button onclick="start(0)">返回全部题目</button>';return}
  let {i,t,o,k}=q;
  card.innerHTML=`<div class="row"><span class="tag">${types[q.type]}</span><small>第 ${i} 题 · ${k<0?'对照自评':'自动判分'}</small><button class="plain push" id="star" onclick="mark()">${s.stars[i]?'★ 已收藏':'☆ 收藏'}</button></div>
  <h2>${esc(t)}</h2>${o.length?o.map((v,j)=>`<button class="choice ${openA&&k===j?'yes':pick===j?k<0?'on':'no':''}" ${openA?'disabled':''} onclick="choose(${j})"><b>${'ABCD'[j]}</b>${esc(v)}</button>`).join(''):'<textarea placeholder="写下你的答案，也可以先在心中作答…" oninput="draft=this.value"></textarea>'}
- ${openA?`<div class="answer" role="status"><strong>${graded?s.scores[i]?k<0?'已掌握':'回答正确':k<0?'已加入错题本':'回答错误':'参考答案'}</strong>\n${esc(q.a)}<small>${esc(q.r)}</small></div>${k<0?'<div class="row"><button onclick="grade(false)">待复习</button><button class="primary" onclick="grade(true)">已掌握</button></div>':''}`:o.length?'':'<button class="primary" onclick="openA=true;render()">查看答案与解析</button>'}
+ ${openA?`<div class="answer" role="status"><strong>${graded?s.scores[i]?k<0?'已掌握':'回答正确':k<0?'已加入错题本':'回答错误':'参考答案'}</strong>\n${esc(q.a)}<small>${esc(q.r)}</small></div>${k<0?'<div class="row"><button onclick="grade(false)">待复习</button><button class="primary" onclick="grade(true)">已掌握</button></div>':''}`:o.length?'':'<button class="primary" onclick="reveal()">查看答案与解析</button>'}
  <footer><button ${p?'':'disabled'} onclick="go(${p-1})">上一题</button><button class="plain" onclick="go(${p})">重答</button>${p+1<n?'<button class="primary" onclick="go('+(p+1)+')">下一题 →</button>':'<button class="primary" onclick="start(s.mode,s.type)">再练一轮</button>'}</footer>`
  if(!o.length)card.querySelector('textarea').value=draft
 }
 function find(){let v=term.value.trim();results.innerHTML=bank.filter(q=>/^\d+$/.test(v)?q.i===+v:q.t.includes(v)).map(q=>`<button onclick="searchBox.close();start(0,0,${q.i})">${q.i} · ${esc(q.t)}</button>`).join('')||'没有匹配的题目'}
 render()
 </script></html>
+
