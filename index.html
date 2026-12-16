@@ -56,10 +56,47 @@
  #sheet{max-height:98dvh}
  .grid{max-height:55dvh}
 }
+
+#tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+#tools button{font-weight:600;color:#165c49}
+#tools .on{color:white}
+#panel{width:min(94%,700px);max-height:91vh;max-height:91dvh;overscroll-behavior:contain}
+#panel p{padding-right:4px;overflow-wrap:anywhere}#panel h2{margin:12px 0}
+#panel h3{margin:16px 0 6px}
+#panel .row{margin:10px 0}
+#panel button:disabled{opacity:.7}
+#panel .choice:disabled{opacity:1}
+#panel .choice.on b{color:#164f42}
+#panel .grid{max-height:174px;grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}
+#panel .sticky{position:sticky;top:-28px;background:white;padding:8px 0;z-index:1;border-bottom:1px solid #eee}
+#panel input{width:75px;padding:7px}
+.line{display:grid;align-items:center;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid #edf1ec}
+.line>*:not(:first-child){text-align:center}
+.line.setup{grid-template-columns:1fr 85px 85px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.metrics div{background:#edf6ef;text-align:center;padding:12px 0;border-radius:10px}
+.metrics strong{display:block;color:#176048;font-size:22px}
+#panel details{margin:12px 0}
+#panel summary{color:#176048}
+#panel .response{white-space:pre-wrap;overflow-wrap:anywhere}
+#panel .row.end{justify-content:space-between}
+#panel .row.end button{flex:1}
+#panel .row.end button.primary{flex:1.4}
+#panel .row.end button{white-space:nowrap}
+@media(max-width:960px){
+ #tools{gap:4px;margin-top:9px}
+ #tools button{padding:4px 0;font-size:14px}
+ #panel .sticky{top:-16px}
+ #panel .row.end button{padding:6px 3px}
+ #panel{font-size:14px}
+ .line.setup{grid-template-columns:1fr 65px 65px}
+ #panel input{width:64px}
+}
+@media(max-width:360px){#tools button{font-size:13px}#panel{padding:12px}#panel .sticky{top:-12px}}
 </style>
 <header><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#186550"/><path d="M7 10Q13 9 18 13Q23 9 29 10V25Q23 24 18 27Q13 24 7 25ZM18 13V27" fill="none" stroke="white" stroke-width="2"/></svg><strong>课堂题库</strong><button class="push plain" onclick="searchBox.showModal();find()">⌕　搜索题目</button><button class="plain" onclick="books.showModal()">课件索引</button></header>
 <main><div class="hero"><svg viewBox="0 0 460 160" aria-hidden="true"><circle cx="340" cy="59" r="35" fill="#ffdb92"/><path fill="#52866a" d="M0 160Q120 37 260 94T460 55V160"/><path fill="#96b987" d="M80 160Q290 73 460 113V160"/><g fill="#fff2cf" stroke="#204f40" stroke-width="3"><path d="M178 98V48H200V98M177 48Q189 20 201 48Z"/><path d="M205 107V75L235 49H291L320 75V107Z"/><path fill="#d77e52" d="M235 49H291L323 76H266Z"/><path d="M221 107V83H249V107M221 83L249 107M249 83L221 107M281 84H303V96H281Z"/></g><path fill="#65986d" d="M20 160Q163 57 400 160"/><path fill="#c5d395" d="M160 160Q334 81 460 116V160"/><path d="M222 160Q322 109 460 118M296 160Q380 119 460 124M384 160Q420 138 460 135" fill="none" stroke="#719665" stroke-width="5"/><path d="M98 54q7 -6 14 2q6 -10 13 -8M135 33q5 -3 10 2q4 -6 10 -5" fill="none" stroke="#fff4cb" stroke-width="2"/></svg><div><small>课堂 PPT 对照版</small><h1>畜产品加工学</h1>6 种题型　·　254 道题　·　逐题解析</div></div>
-<nav id="modes"></nav><section><article id="card"></article><aside id="side"></aside></section><div class="note"><small id="notice">进度仅保存在当前浏览器内</small></div></main>
+<div id="tools"><button onclick="examHome()">模拟考试</button><button id="freq" onclick="start(4)">高频错题</button><button id="readBtn" onclick="start(5)">背题模式</button><button onclick="statistics()">学习统计</button></div><dialog id="panel" aria-label="考试与统计"></dialog><nav id="modes"></nav><section><article id="card"></article><aside id="side"></aside></section><div class="note"><small id="notice">进度仅保存在当前浏览器内</small></div></main>
 <dialog id="sheet" aria-label="答题卡"><button style="float:right;margin-left:12px" onclick="sheet.close()">关闭</button><div id="sheetBody"></div></dialog>
 <dialog id="books"><button style="float:right" onclick="books.close()">关闭</button><strong>课件编号索引</strong><pre>[01] 绪论 畜产品加工学 （2学时）
 [02] 第一章 畜禽品种及其产肉性能（0.5学时）
@@ -82,15 +119,25 @@ const bank=[{"i": 1, "t": "辐射肉", "o": [], "k": -1, "a": "用一定剂量�
 bank.forEach(q=>q.type=[0,72,117,196,214,227,254].findIndex(n=>q.i<=n))
 let s={scores:{},stars:{},mode:0,type:0,ids:bank.map(q=>q.i),pos:0},openA=false,pick=-1,draft='',graded=false;
 try{Object.assign(s,JSON.parse(localStorage.getItem(key)))}catch{}
+s.hist??={};s.exams??=[];s.days??={}
+const hist=id=>s.hist[id]||{n:0,w:0}
+const wrong=id=>hist(id).w
+function record(id,right){
+ let h=s.hist[id]??={n:0,w:0};h.n++;if(!right)h.w++
+ s.scores[id]=right
+ let day=new Date().toLocaleDateString('sv-SE')
+ s.days[day]=(s.days[day]||0)+1
+}
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{notice.textContent='浏览器无法保存进度'}}
 const current=()=>bank[s.ids[s.pos]-1],esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;')
 function start(mode,type=0,id){
  s.mode=mode;s.type=type;s.ids=bank.filter(q=>(!type||q.type==type)&&(mode===2?s.scores[q.i]===false:mode===3?s.stars[q.i]:true)).map(q=>q.i)
+ if(mode===4)s.ids=s.ids.filter(i=>wrong(i)||s.scores[i]===false).sort((a,b)=>wrong(b)-wrong(a)||Number(s.scores[b]===false)-Number(s.scores[a]===false)||a-b)
  if(mode===1)for(let i=s.ids.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[s.ids[i],s.ids[j]]=[s.ids[j],s.ids[i]]}
  go(Math.max(0,s.ids.indexOf(id)))
 }
-function go(p){s.pos=p;openA=graded=false;pick=-1;draft='';render();scrollTo(0,0)}
-function grade(right){s.scores[current().i]=right;graded=true;render()}
+function go(p){s.pos=p;openA=s.mode===5;graded=false;pick=-1;draft='';render();scrollTo(0,0)}
+function grade(right){if(graded||s.mode===5)return;record(current().i,right);graded=true;render()}
 function reveal(){
  openA=true;render()
  if(matchMedia('(max-width:960px)').matches)card.querySelector('.answer').scrollIntoView({block:'start'})
@@ -105,20 +152,163 @@ function showSheet(){
  sheetBody.querySelector('.here')?.scrollIntoView({block:'center'})
 }
 function render(){
- save();let q=current(),n=s.ids.length,p=s.pos;
+ save();let read=s.mode===5;
+ if(typeof document!=='undefined'){freq.className=s.mode===4?'on':'';readBtn.className=read?'on':''}
+ let q=current(),n=s.ids.length,p=s.pos;
  modes.innerHTML=labels.map((l,i)=>'<button class="'+(i===s.mode?'on':'')+'" onclick="start('+i+')">'+l+'</button>').join('')+'<select aria-label="题型" class="push" onchange="start(s.mode,+this.value)">'+types.map((t,i)=>'<option value="'+i+'" '+(i===s.type?'selected':'')+'>'+t+'</option>').join('')+'</select>'+`<button class="mobile" onclick="showSheet()">答题卡　${n?p+1:0} / ${n}</button>`
  let a=Object.values(s.scores),ok=a.filter(Boolean).length;
  side.innerHTML=`<div class="row"><strong>总进度</strong><small class="push">${a.length} / 254</small></div><progress max="254" value="${a.length}"></progress><p>已掌握 ${ok}　待复习 ${a.length-ok}</p><div class="row"><strong>答题卡</strong><small class="push">${n?p+1:0} / ${n}</small></div><p><small>绿色已掌握 · 红色待复习</small></p><div class="grid">${s.ids.map((id,j)=>`<button class="${j===p?'here ':''}${id in s.scores?s.scores[id]?'yes':'no':''}" onclick="sheet.close();go(${j})">${id}</button>`).join('')}</div>`
  let h=side.querySelector('.here');if(h)h.parentNode.scrollTop=h.offsetTop-h.parentNode.offsetTop-90
+ if(!q&&s.mode===4){card.innerHTML='<h2>当前范围暂无错题</h2><p>练习或考试答错后，题目会按累计错误次数排列。答对后仍可强化练习。</p><button onclick="start(0)">返回练习</button>';return}
  if(!q){card.innerHTML='<h2>当前范围暂无题目</h2><button onclick="start(0)">返回全部题目</button>';return}
  let {i,t,o,k}=q;
- card.innerHTML=`<div class="row"><span class="tag">${types[q.type]}</span><small>第 ${i} 题 · ${k<0?'对照自评':'自动判分'}</small><button class="plain push" id="star" onclick="mark()">${s.stars[i]?'★ 已收藏':'☆ 收藏'}</button></div>
- <h2>${esc(t)}</h2>${o.length?o.map((v,j)=>`<button class="choice ${openA&&k===j?'yes':pick===j?k<0?'on':'no':''}" ${openA?'disabled':''} onclick="choose(${j})"><b>${'ABCD'[j]}</b>${esc(v)}</button>`).join(''):'<textarea placeholder="写下你的答案，也可以先在心中作答…" oninput="draft=this.value"></textarea>'}
- ${openA?`<div class="answer" role="status"><strong>${graded?s.scores[i]?k<0?'已掌握':'回答正确':k<0?'已加入错题本':'回答错误':'参考答案'}</strong>\n${esc(q.a)}<small>${esc(q.r)}</small></div>${k<0?'<div class="row"><button onclick="grade(false)">待复习</button><button class="primary" onclick="grade(true)">已掌握</button></div>':''}`:o.length?'':'<button class="primary" onclick="reveal()">查看答案与解析</button>'}
- <footer><button ${p?'':'disabled'} onclick="go(${p-1})">上一题</button><button class="plain" onclick="go(${p})">重答</button>${p+1<n?'<button class="primary" onclick="go('+(p+1)+')">下一题 →</button>':'<button class="primary" onclick="start(s.mode,s.type)">再练一轮</button>'}</footer>`
- if(!o.length)card.querySelector('textarea').value=draft
+ card.innerHTML=`<div class="row"><span class="tag">${types[q.type]}</span><small>第 ${i} 题 · ${read?'背题':s.mode===4?wrong(i)?'错 '+wrong(i)+' 次':'旧错题':k<0?'对照自评':'自动判分'}</small><button class="plain push" id="star" onclick="mark()">${s.stars[i]?'★ 已收藏':'☆ 收藏'}</button></div>
+ <h2>${esc(t)}</h2>${o.length?o.map((v,j)=>`<button class="choice ${openA&&k===j?'yes':pick===j?k<0?'on':'no':''}" ${openA||read?'disabled':''} onclick="choose(${j})"><b>${'ABCD'[j]}</b>${esc(v)}</button>`).join(''):read?'':'<textarea placeholder="写下你的答案，也可以先在心中作答…" oninput="draft=this.value"></textarea>'}
+ ${openA?`<div class="answer" role="status"><strong>${graded?s.scores[i]?k<0?'已掌握':'回答正确':k<0?'已加入错题本':'回答错误':'参考答案'}</strong>\n${esc(q.a)}<small>${esc(q.r)}</small></div>${k<0&&!read&&!graded?'<div class="row"><button onclick="grade(false)">待复习</button><button class="primary" onclick="grade(true)">已掌握</button></div>':''}`:o.length?'':'<button class="primary" onclick="reveal()">查看答案与解析</button>'}
+ <footer><button ${p?'':'disabled'} onclick="go(${p-1})">上一题</button><button class="plain" onclick="readAction()">${read?openA?'隐藏答案':'显示答案':'重答'}</button>${p+1<n?'<button class="primary" onclick="go('+(p+1)+')">下一题 →</button>':'<button class="primary" onclick="start(s.mode,s.type)">再练一轮</button>'}</footer>`
+ if(!o.length&&!read)card.querySelector('textarea').value=draft
 }
 function find(){let v=term.value.trim();results.innerHTML=bank.filter(q=>/^\d+$/.test(v)?q.i===+v:q.t.includes(v)).map(q=>`<button onclick="searchBox.close();start(0,0,${q.i})">${q.i} · ${esc(q.t)}</button>`).join('')||'没有匹配的题目'}
+function readAction(){if(s.mode===5){openA=!openA;render()}else go(s.pos)}
+const pct=(a,b)=>b?Math.round(100*a/b)+'%':'—'
+function popup(html){
+ panel.innerHTML=html
+ if(!panel.open)panel.showModal()
+ panel.scrollTop=0
+}
+const closeButton='<button class="push" onclick="panel.close()">关闭</button>'
+function statistics(){
+ let total=0,bad=0
+ let rows=types.slice(1).map((name,j)=>{
+  let n=0,w=0
+  for(let q of bank.filter(q=>q.type===j+1)){let h=hist(q.i);n+=h.n;w+=h.w}
+  total+=n;bad+=w
+  return '<div class="line"><b>'+name+'</b><span>'+n+'</span><span>'+w+'</span><span>'+pct(n-w,n)+'</span></div>'
+ }).join('')
+ let top=bank.filter(q=>wrong(q.i)).sort((a,b)=>wrong(b.i)-wrong(a.i)).slice(0,8)
+ popup(`<div class="row"><strong>学习统计</strong>${closeButton}</div>
+ <div class="metrics"><div><strong>${total}</strong>累计作答</div><div><strong>${pct(total-bad,total)}</strong>正确率</div><div><strong>${Object.keys(s.days).length}</strong>学习天数</div></div>
+ <p>今日作答 ${s.days[new Date().toLocaleDateString('sv-SE')]||0} 次 · 已练 ${Object.keys(s.scores).length} / 254 题</p>
+ <div class="line"><small>题型</small><small>作答</small><small>错误</small><small>正确率</small></div>${rows}
+ <p><small>次数从本次升级起统计。每次判分计一次，含自评及考试，未答与背题不计。已练题数包含旧记录。数据仅在此浏览器保存。</small></p>
+ <h3>高频错题</h3><div class="row">${top.map(q=>`<button onclick="panel.close();start(4,0,${q.i})">第 ${q.i} 题 · 错 ${wrong(q.i)} 次</button>`).join('')||'暂无新增错题'}</div>
+ <h3>最近 20 场模拟考试</h3>${s.exams.map(e=>`<p>${e.date}　${e.n} 题　<b>${e.points} / ${e.max} 分</b>　${e.blank} 未答</p>`).join('')||'暂无已完成考试'}`)
+}
+const pools=types.map((_,j)=>bank.filter(q=>q.type===j).map(q=>q.i))
+function examHome(){
+ if(s.exam){showExam();return}
+ popup(`<div class="row"><strong>模拟考试</strong>${closeButton}</div>
+ <small>按题型随机抽题，不重复。题量填 0 可跳过该题型。</small>
+ <form onsubmit="beginExam();return false">
+ <div class="line setup"><b>题型 / 可选</b><small>题量</small><small>每题分值</small></div>
+ ${types.slice(1).map((t,j)=>`<div class="line setup"><span>${t} <small>/ ${pools[j+1].length}</small></span><input aria-label="${t}题量" type="number" min="0" max="${pools[j+1].length}" required value="${[0,0,15,0,0,5][j]}"><input aria-label="${t}分值" type="number" required min="1" max="100" value="5"></div>`).join('')}
+ <p>考试时长　<input type="number" aria-label="考试时长" min="1" max="300" value="30" required> 分钟</p>
+ <p><small>倒计时不中断，到时交卷。未答计 0 分，客观题自动判分，主观题交卷后逐题自评。刷新后可继续。</small></p>
+ <div class="row"><strong id="summary"></strong><button class="primary push">开始考试</button></div></form>`)
+ panel.querySelector('form').oninput=updateTotal;updateTotal()
+}
+function settings(){return [...panel.querySelectorAll('input')].map(el=>el.valueAsNumber)}
+function updateTotal(){
+ let v=settings(),n=0,max=0
+ for(let i=0;i<12;i+=2){n+=v[i];max+=v[i]*v[i+1]}
+ panel.querySelector('#summary').textContent=n>0&&max>0?n+' 题 · '+max+' 分':'请设置题量及分值'
+ panel.querySelector('form button').disabled=!(n>0&&max>0)
+}
+function beginExam(){
+ let v=settings(),ids=[],weights={}
+ for(let i=0;i<6;i++){
+  let pool=pools[i+1].slice()
+  for(let j=0;j<v[2*i];j++){
+   let id=pool.splice(Math.floor(Math.random()*pool.length),1)[0]
+   ids.push(id);weights[id]=v[2*i+1]
+  }
+ }
+ if(!ids.length)return
+ s.exam={ids,weights,answers:{},marks:{},pos:0,end:Date.now()+v[12]*60000}
+ showExam()
+}
+const answered=(e,id)=>String(e.answers[id]??'').trim()!==''
+function pending(e){return e.ids.filter(id=>answered(e,id)&&!(id in e.marks))}
+function finishIfReady(e){
+ if(e.done||pending(e).length)return
+ e.done=true
+ let points=0,max=0,blank=0
+ for(let id of e.ids){
+  max+=e.weights[id]
+  if(!answered(e,id)){blank++;continue}
+  if(e.marks[id])points+=e.weights[id]
+  record(id,e.marks[id])
+ }
+ e.result={points,max,blank,n:e.ids.length,date:new Date().toLocaleString('zh-CN')}
+ s.exams.unshift(e.result);s.exams.length=Math.min(20,s.exams.length)
+ render()
+}
+function submitExam(){
+ let e=s.exam;if(!e||e.sent)return
+ e.sent=true
+ for(let id of e.ids){let q=bank[id-1];if(q.k>=0&&answered(e,id))e.marks[id]=e.answers[id]===q.k}
+ finishIfReady(e)
+ e.pos=Math.max(0,e.ids.indexOf(pending(e)[0]))
+ showExam()
+}
+function clockTick(){
+ let e=s.exam;if(!e||e.sent)return
+ let t=Math.ceil((e.end-Date.now())/1000)
+ if(t<=0){submitExam();return}
+ let el=panel.querySelector('#timeLeft')
+ if(el)el.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+}
+function respond(value,typing=false){
+ let e=s.exam;if(e.sent)return
+ if(Date.now()>=e.end){submitExam();return}
+ e.answers[e.ids[e.pos]]=value;save()
+ if(!typing)showExam()
+ else updateSheet(e)
+}
+function updateSheet(e){
+ let count=e.ids.filter(id=>answered(e,id)).length
+ panel.querySelector('#jump').innerHTML=`<summary>答题卡 · 已答 ${count} / ${e.ids.length}${e.sent?' · 待评 '+pending(e).length:''}</summary><div class="grid">${e.ids.map((id,j)=>`<button class="${j===e.pos?'here ':''}${!answered(e,id)?'':!e.sent?'on':id in e.marks?e.marks[id]?'yes':'no':'on'}" onclick="showExam(${j})">${j+1}</button>`).join('')}</div>`
+}
+function assess(ok){
+ let e=s.exam,id=e.ids[e.pos]
+ if(!pending(e).includes(id))return
+ e.marks[id]=ok;finishIfReady(e)
+ showExam(e.done?0:e.ids.indexOf(pending(e)[0]))
+}
+function showExam(pos){
+ let e=s.exam
+ if(!e.sent&&Date.now()>=e.end){submitExam();return}
+ if(pos!==undefined)e.pos=pos
+ save()
+ let p=e.pos,id=e.ids[p],q=bank[id-1],a=e.answers[id],n=e.ids.length,r=e.result
+ popup(`<div class="row sticky"><strong>${e.done?'考试结果':e.sent?'对照自评':'模拟考试'}</strong>
+ ${e.sent?closeButton:'<b id="timeLeft" class="push"></b><button onclick="checkSubmit()">交卷</button>'}</div>
+ ${r?`<div class="row"><strong class="tag">${r.points} / ${r.max} 分</strong>答对 ${Object.values(e.marks).filter(Boolean).length} 题 · 未答 ${r.blank} 题<button class="push" onclick="newExam()">新考试</button></div>`:''}
+ <details id="jump"></details>
+ <small>第 ${p+1} / ${n} 题 · ${types[q.type]} · ${e.weights[id]} 分${e.sent?' · 原题 '+id:''}</small>
+ <h2>${esc(q.t)}</h2>
+ ${q.o.length?q.o.map((v,j)=>`<button class="choice ${e.sent&&j===q.k?'yes':a===j?e.sent?'no':'on':''}" ${e.sent?'disabled':''} onclick="respond(${j})"><b>${'ABCD'[j]}</b>${esc(v)}</button>`).join(''):e.sent?`<p class="response">我的答案　${esc(a||'未作答')}</p>`:'<textarea aria-label="考试作答" placeholder="请输入答案" oninput="respond(this.value,true)"></textarea>'}
+ ${e.sent?`<div class="answer"><strong>${!answered(e,id)?'未答 · 0 分':!(id in e.marks)?'请对照答案自评':e.marks[id]?'正确 · '+e.weights[id]+' 分':'错误 · 0 分'}</strong>\n${esc(q.a)}<small>${esc(q.r)}</small></div>
+ ${pending(e).includes(id)?'<div class="row end"><button onclick="assess(false)">未掌握 · 0 分</button><button class="primary" onclick="assess(true)">已掌握 · 满分</button></div>':!e.done?'<button onclick="showExam(s.exam.ids.indexOf(pending(s.exam)[0]))">前往待评题</button>':''}`:''}
+ <div class="row end"><button ${p?'':'disabled'} onclick="showExam(${p-1})">上一题</button>
+ ${p<n-1?`<button class="primary" onclick="showExam(${p+1})">下一题 →</button>`:e.sent?'<button onclick="panel.close()">返回练习</button>':'<button class="primary" onclick="checkSubmit()">检查并交卷</button>'}</div>`)
+ if(!q.o.length&&!e.sent)panel.querySelector('textarea').value=a||''
+ updateSheet(e);clockTick()
+}
+function checkSubmit(){
+ let e=s.exam
+ popup(`<div class="row"><strong>确认交卷</strong><b class="push" id="timeLeft"></b></div><p>还有 ${e.ids.filter(id=>!answered(e,id)).length} 题未答，交卷后无法修改。</p><div class="row end"><button onclick="showExam()">继续答题</button><button class="primary" onclick="submitExam()">确认交卷</button></div>`);clockTick()
+}
+function newExam(){
+ popup('<strong>开始新的模拟考试？</strong><p>上场成绩保留在学习统计中，逐题解析将被替换。</p><div class="row end"><button onclick="showExam()">返回</button><button class="primary" onclick="delete s.exam;save();examHome()">设置新试卷</button></div>')
+}
+if(typeof document!=='undefined'){
+ panel.oncancel=ev=>{if(s.exam&&!s.exam.sent)ev.preventDefault()}
+ setInterval(clockTick,500)
+ if(s.exam&&!s.exam.done)showExam()
+}
+
+
 render()
 </script></html>
 
