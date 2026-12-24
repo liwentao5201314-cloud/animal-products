@@ -108,7 +108,7 @@
 </style>
 <header><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#186550"/><path d="M7 10Q13 9 18 13Q23 9 29 10V25Q23 24 18 27Q13 24 7 25ZM18 13V27" fill="none" stroke="white" stroke-width="2"/></svg><strong>猪生产学</strong><button class="push plain" onclick="searchBox.showModal();find()">⌕　搜索题目</button><button class="plain" onclick="books.showModal()">题库说明</button><button class="plain" onclick="refs.showModal()">参考资料</button></header><dialog id="refs"><button style="float:right" onclick="refs.close()">关闭</button><strong>参考资料</strong><p>猪生产学试题 · 原始 Word 文档</p><a href="../ref20.docx" download="猪生产学试题.docx">↓ 下载猪生产学试题.docx</a></dialog>
 <main><div class="hero"><a class="course" href="../">切换到畜产品加工学 ↗</a><svg viewBox="0 0 460 160" aria-hidden="true"><circle cx="340" cy="59" r="35" fill="#ffdb92"/><path fill="#52866a" d="M0 160Q120 37 260 94T460 55V160"/><path fill="#96b987" d="M80 160Q290 73 460 113V160"/><g fill="#fff2cf" stroke="#204f40" stroke-width="3"><path d="M178 98V48H200V98M177 48Q189 20 201 48Z"/><path d="M205 107V75L235 49H291L320 75V107Z"/><path fill="#d77e52" d="M235 49H291L323 76H266Z"/><path d="M221 107V83H249V107M221 83L249 107M249 83L221 107M281 84H303V96H281Z"/></g><path fill="#65986d" d="M20 160Q163 57 400 160"/><path fill="#c5d395" d="M160 160Q334 81 460 116V160"/><path d="M222 160Q322 109 460 118M296 160Q380 119 460 124M384 160Q420 138 460 135" fill="none" stroke="#719665" stroke-width="5"/><path d="M98 54q7 -6 14 2q6 -10 13 -8M135 33q5 -3 10 2q4 -6 10 -5" fill="none" stroke="#fff4cb" stroke-width="2"/></svg><div><h1>猪猪侠考试题目</h1></div></div>
-<div id="tools"><button onclick="examHome()">模拟考试</button><button id="freq" onclick="start(4)">高频错题</button><button id="readBtn" onclick="start(5)">背题模式</button><button onclick="statistics()">学习统计</button></div><dialog id="panel" aria-label="考试与统计"></dialog><nav id="modes"></nav><section><article id="card"></article><aside id="side"></aside></section><div class="note"><small id="notice">进度仅保存在当前浏览器内</small></div></main>
+<div id="tools"><button onclick="examHome()">模拟考试</button><button id="freq" onclick="start(4)">高频错题</button><button id="readBtn" onclick="start(5)">背题模式</button><button onclick="statistics()">学习统计</button></div><dialog id="panel" aria-label="考试与统计"></dialog><nav id="modes"></nav><section><article id="card"></article><aside id="side"></aside></section><div class="note"><small id="notice">答题记录仅保存在当前浏览器内 · Cloudflare 统计页面访问量</small></div></main>
 <dialog id="sheet" aria-label="答题卡"><button style="float:right;margin-left:12px" onclick="sheet.close()">关闭</button><div id="sheetBody"></div></dialog>
 <dialog id="books"><button style="float:right" onclick="books.close()">关闭</button><strong>题库说明与速背</strong><pre>按原稿答案整理，保留题型内的原题号，同义题已合并。题库中的年份、生产参数与操作方法仅供考试复习，未逐条核实。
 
@@ -408,5 +408,15 @@ if(!closeOnline()){
  if(s.exam&&!s.exam.done)showExam()
  render()
 }
-}</script></html>
+}
+if (location.origin==='https://liwentao5201314-cloud.github.io' &&
+    ['/animal-products/pig/','/animal-products/pig/index.html'].includes(location.pathname) && !isClosed()) {
+ if(location.pathname.endsWith('index.html'))history.replaceState(null,'','/animal-products/pig/'+location.search+location.hash)
+ const analytics=document.createElement('script')
+ analytics.type='module'
+ analytics.src='https://static.cloudflareinsights.com/beacon.min.js'
+ analytics.setAttribute('data-cf-beacon','{"token":"189c39b5502440ecbe6bd1d7ead10280","spa":false}')
+ document.body.appendChild(analytics)
+}
+</script></html>
 
